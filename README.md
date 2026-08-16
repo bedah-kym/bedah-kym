@@ -39,6 +39,44 @@ I've shipped payment integrations (M-Pesa, USDC), real-time chat systems, ML cha
 
 ---
 
+### `> cat /sys/flagship`
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│FLAGSHIP // OPEN SOURCE // SELF-HOSTABLE AGENT RUNTIME                   │
+│                                                                         │
+│PROJECT     KAZI CORE                                                    │
+│TYPE        Self-hostable runtime for human-supervised agent workflows   │
+│VERSION     v0.4.2                                                       │
+│STATUS      EARLY ACCESS — LIVE ON GITHUB + READ THE DOCS                │
+│                                                                         │
+│Agents that call their own tools, run on your own infrastructure, and    │
+│keep your data in your stack. No vendor lock-in.                         │
+│                                                                         │
+│HIGHLIGHTS  3-tier agent memory (hot / warm / cold)                      │
+│            Durable human checkpoints — nothing risky runs blind         │
+│            Security in the core — injection detection, risk gates,      │
+│            audit receipts, output redaction                             │
+│            One-file connectors — teach it a skill in minutes            │
+│            Multi-provider LLM — Claude, DeepSeek, Hugging Face          │
+│                                                                         │
+│LINKS       github.com/bedah-kym/kazi-core                               │
+│            kazi-core.readthedocs.io                                     │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+<div align="center">
+
+[![CI](https://github.com/bedah-kym/kazi-core/actions/workflows/main.yml/badge.svg)](https://github.com/bedah-kym/kazi-core/actions)
+[![Docs](https://readthedocs.org/projects/kazi-core/badge/?version=latest)](https://kazi-core.readthedocs.io/)
+[![Release](https://img.shields.io/github/v/release/bedah-kym/kazi-core)](https://github.com/bedah-kym/kazi-core/releases)
+[![License](https://img.shields.io/github/license/bedah-kym/kazi-core)](https://github.com/bedah-kym/kazi-core/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/bedah-kym/kazi-core?style=flat-square)](https://github.com/bedah-kym/kazi-core/stargazers)
+
+**[repo](https://github.com/bedah-kym/kazi-core) · [docs](https://kazi-core.readthedocs.io/) · [release](https://github.com/bedah-kym/kazi-core/releases)**
+
+</div>
+
 ### `> cat /sys/arsenal`
 
 ```
