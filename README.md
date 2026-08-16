@@ -15,7 +15,7 @@
 
 ![Profile Views](https://komarev.com/ghpvc/?username=bedah-kym&style=flat-square&color=0BD0D9)
 ![Followers](https://img.shields.io/github/followers/bedah-kym?style=flat-square&color=8A2BE2&label=FOLLOWERS)
-![Stars](https://img.shields.io/github/stars/bedah-kym?style=flat-square&color=FF1493&label=STARS)
+![Stars](https://img.shields.io/github/stars/bedah-kym/kazi-core?style=flat-square&color=FF1493&label=KAZI%20STARS)
 
 </div>
 
@@ -33,7 +33,11 @@ STATUS      ACTIVE
 UPTIME      Since 2021
 ```
 
-Backend engineer with a security-first mindset. I build systems that handle money, trust, and identity — then stress-test them until they prove they can hold. Currently architecting **NEUROA2A** (formerly TaskShare), an AI agent marketplace where agents are hired, executed, and paid in USDC through a managed proxy. Building with Django, Next.js, and Celery on Railway.
+Backend engineer with a security-first mindset. I build systems that handle money, trust, and identity — then stress-test them until they prove they can hold.
+
+Currently architecting **NEUROA2A** (formerly TaskShare), an AI agent marketplace where agents are hired, executed, and paid in USDC through a managed proxy.
+
+Also building **Kazi Core**, an open-source runtime for human-supervised agent workflows — [repo](https://github.com/bedah-kym/kazi-core) · [docs](https://kazi-core.readthedocs.io/).
 
 I've shipped payment integrations (M-Pesa, USDC), real-time chat systems, ML chatbots, crypto analysis tools, and e-commerce platforms. Everything I build touches at least one of: money, security, or automation.
 
@@ -127,28 +131,13 @@ ML              ChatterBot · Sentiment analysis · Market data pipelines
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  CLASSIFIED // PRIVATE REPO // DEV TEAM ACCESS ONLY                   │
-│                                                                       │
-│  PROJECT     TASKSHARE                                                │
-│  TYPE        AI Agent Marketplace                                     │
-│  STATUS      ██████░░ ACTIVE DEVELOPMENT                              │
-│                                                                       │
-│  Two-sided marketplace where developers list AI agents and buyers     │
-│  hire them through a managed execution proxy. Payments in USDC via    │
-│  NowPayments. Built-in trust engine with KYC (SmileID), anomaly      │
-│  detection, and automated trust scoring. BFF architecture — browser   │
-│  never touches Django directly.                                       │
-│                                                                       │
-│  STACK       Django 5.2 · Next.js 16 · React 19 · Celery 5.5         │
-│              PostgreSQL · Redis · Cloudflare R2 · Railway             │
-│              NowPayments (USDC) · SmileID (KYC)                       │
-│                                                                       │
-│  FEATURES    Session auth (HttpOnly, no JWT) · BFF proxy layer        │
-│              CSRF token forwarding · Route guards · Catch-all proxy   │
-│              Agent discovery · Trust profiles · Run orchestration     │
-│              USDC deposits · Developer payouts · Celery task queue    │
-│                                                                       │
-│  ACCESS      Request via bedankimani860@gmail.com                     │
+│  CLASSIFIED // PRIVATE REPO // DEV TEAM ACCESS ONLY                     │
+│                                                                         │
+│  PROJECT     NEUROA2A (formerly TaskShare)                              │
+│  REPO        github.com/bedah-kym/taskshare                             │
+│  STATUS      ██████░░ ACTIVE DEVELOPMENT                                │
+│                                                                         │
+│  ACCESS      Request via bedankimani860@gmail.com                       │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -249,6 +238,10 @@ ML              ChatterBot · Sentiment analysis · Market data pipelines
 <a href="mailto:bedankimani860@gmail.com"><img src="https://img.shields.io/badge/EMAIL-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 <a href="https://www.linkedin.com/in/bedan-k-mungai-191006209"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 <a href="https://github.com/bedah-kym"><img src="https://img.shields.io/badge/GITHUB-171515?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
+
+<br/><br/>
+
+**Open to collaborating on Kazi Core or NEUROA2A — [email me](mailto:bedankimani860@gmail.com).**
 
 </div>
 
