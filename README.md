@@ -33,7 +33,7 @@ STATUS      ACTIVE
 UPTIME      Since 2021
 ```
 
-Backend engineer with a security-first mindset. I build systems that handle money, trust, and identity — then stress-test them until they prove they can hold. Currently architecting **TASKSHARE**, an AI agent marketplace where agents are hired, executed, and paid in USDC through a managed proxy. Building with Django, Next.js, and Celery on Railway.
+Backend engineer with a security-first mindset. I build systems that handle money, trust, and identity — then stress-test them until they prove they can hold. Currently architecting **NEUROA2A** (formerly TaskShare), an AI agent marketplace where agents are hired, executed, and paid in USDC through a managed proxy. Building with Django, Next.js, and Celery on Railway.
 
 I've shipped payment integrations (M-Pesa, USDC), real-time chat systems, ML chatbots, crypto analysis tools, and e-commerce platforms. Everything I build touches at least one of: money, security, or automation.
 
@@ -74,6 +74,37 @@ I've shipped payment integrations (M-Pesa, USDC), real-time chat systems, ML cha
 [![Stars](https://img.shields.io/github/stars/bedah-kym/kazi-core?style=flat-square)](https://github.com/bedah-kym/kazi-core/stargazers)
 
 **[repo](https://github.com/bedah-kym/kazi-core) · [docs](https://kazi-core.readthedocs.io/) · [release](https://github.com/bedah-kym/kazi-core/releases)**
+
+</div>
+
+### `> cat /sys/product`
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│PRODUCT     NEUROA2A (formerly TaskShare)                                │
+│REPO        github.com/bedah-kym/taskshare (private)                     │
+│TYPE        AI agent marketplace — the execution terminal for the        │
+│            machine economy                                              │
+│SITE        www.neuroa2a.com                                             │
+│STATUS      ACTIVE DEVELOPMENT — AGENT-MARKETPLACE PIVOT                 │
+│                                                                         │
+│Developers list AI agents; buyers discover, hire, and run them           │
+│through a managed execution proxy. Payments settle in USDC via           │
+│NowPayments. Built-in trust engine — KYC (SmileID), anomaly              │
+│detection, and automated trust scoring.                                  │
+│                                                                         │
+│STACK       Django 5.2 · Next.js 16 · React 19 · Celery 5.5              │
+│            PostgreSQL · Redis · Cloudflare R2 · Railway                 │
+│            NowPayments (USDC on Solana) · SmileID (KYC)                 │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+<div align="center">
+
+[![Site](https://img.shields.io/badge/site-neuroa2a.com-0BD0D9)](https://www.neuroa2a.com)
+[![Status](https://img.shields.io/badge/status-in%20development-orange)](https://www.neuroa2a.com)
+
+**[neuroa2a.com](https://www.neuroa2a.com)** — the live product
 
 </div>
 
