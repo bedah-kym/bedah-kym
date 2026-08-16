@@ -112,6 +112,33 @@ I've shipped payment integrations (M-Pesa, USDC), real-time chat systems, ML cha
 
 </div>
 
+### `> cat /sys/teaser`
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  IN THE LAB // COMING SOON                                              │
+│                                                                         │
+│  PROJECT     SIGNET                                                     │
+│  TYPE        Social intelligence platform                               │
+│  STATUS      ████░░░░ BUILDING — PRIVATE                                │
+│                                                                         │
+│  Collects public signal across platforms (Reddit, Telegram, X),         │
+│  LLM-tags it against a disinformation taxonomy, scores reach and        │
+│  threat, and coordinates cross-platform narratives for operator         │
+│  triage. Intelligence and action stay decoupled by design.              │
+│                                                                         │
+│  EARLY ACCESS Request via bedankimani860@gmail.com                      │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+<div align="center">
+
+[![Status](https://img.shields.io/badge/status-coming%20soon-blueviolet)](mailto:bedankimani860@gmail.com)
+
+**[want early access? → email](mailto:bedankimani860@gmail.com)**
+
+</div>
+
 ### `> cat /sys/arsenal`
 
 ```
