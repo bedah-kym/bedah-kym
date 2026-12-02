@@ -12,9 +12,9 @@ Commit the regenerated files in `../assets`. The build is deterministic: running
 
 | Script | Writes | Edit it when |
 |---|---|---|
-| `build-brand.mjs` | `header-dark.svg`, `header-light.svg`, `rule-dark.svg`, `rule-light.svg`, `ai-mark.svg` | the headline, the etched labels or brand colours change |
+| `build-brand.mjs` | `header-retro.svg`, `rule-dark.svg`, `rule-light.svg`, `ai-mark.svg` | the header tagline (`tag`) or headline, or brand colours change |
 | `build-terminal.mjs` | `terminal.svg` | Kazi Core ships a new version (`KAZI_VERSION`), or the session text changes (`lines`) |
 
 Text is turned into SVG paths with [opentype.js](https://github.com/opentypejs/opentype.js) and fonts from [Fontsource](https://fontsource.org/), because GitHub shows SVGs as images, where web fonts don't load. Colours, fonts and the wordmark geometry follow `BRAND.md` in `bedah-kym/devportfolio`.
 
-Two values also live in `../README.md` and need changing by hand: the Kazi Core version in the `~/srv` table, and the headline in the header's `alt` text.
+Two values also live in `../README.md` and need changing by hand: the Kazi Core version in the `~/srv` table, and the header's tagline and headline in its `alt` text.

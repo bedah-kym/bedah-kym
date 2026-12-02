@@ -1,5 +1,5 @@
-// Builds the brand SVGs in ../assets: header (dark + light), section rule
-// (dark + light) and the >ai lessons mark. All text is converted to paths,
+// Builds the brand SVGs in ../assets: the retro CRT header, the section
+// rule (dark + light) and the >ai lessons mark. All text is converted to paths,
 // because GitHub shows SVGs as <img>, where web fonts don't load.
 // Colours and geometry follow BRAND.md in bedah-kym/devportfolio.
 import opentype from "opentype.js";
@@ -31,10 +31,6 @@ const THEMES = {
   light: { bg: "#d6cebc", bg2: "#ccc4b1", gold: "#8f6f3a", bone: "#080808", text: "#1a1a18", muted: "#5e584c", border: "#ada591" },
 };
 
-// Seeded random (Park–Miller) so the traces are identical every build.
-let seed = 20211;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
 // The /bedah.dev wordmark, geometry from src/components/BrandWordmark.tsx
 // (viewBox 0 0 360 100), placed at (x,y) with scale s.
 function wordmark(t, x, y, s, id) {
@@ -53,80 +49,6 @@ function wordmark(t, x, y, s, id) {
     <path d="${p(jakarta800, "dah", 138, 76, 70)}" fill="${t.bone}"/>
     <path d="${p(jakarta400, ".dev", 275, 76, 30)}" fill="${t.bone}" fill-opacity=".35"/>
   </g>`;
-}
-
-// Etched circuit traces: horizontal runs with 45° jogs, ending in pads.
-function traces(t, x0, x1, y0, y1) {
-  seed = 20211;
-  let d = "", pads = "";
-  const rows = 15;
-  for (let i = 0; i < rows; i++) {
-    let x = x0 + rnd() * 120, y = y0 + ((y1 - y0) * (i + 0.5)) / rows;
-    d += `M${x.toFixed(1)} ${y.toFixed(1)}`;
-    pads += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="none" stroke="${t.gold}" stroke-width="1.5"/>`;
-    while (x < x1) {
-      const run = 40 + rnd() * 140;
-      x = Math.min(x1, x + run);
-      d += `H${x.toFixed(1)}`;
-      if (x >= x1) break;
-      const jog = (rnd() < 0.5 ? -1 : 1) * ((y1 - y0) / rows) * (rnd() < 0.5 ? 1 : 0);
-      if (jog && y + jog > y0 && y + jog < y1) { x += Math.abs(jog); y += jog; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; }
-      if (rnd() < 0.18) { pads += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="${t.gold}"/>`; }
-    }
-  }
-  return `<path d="${d}" fill="none" stroke="${t.gold}" stroke-width="1.25" stroke-linejoin="round"/>${pads}`;
-}
-
-function header(name) {
-  const t = THEMES[name];
-  const W = 1280, H = 440;
-  // Headline: the site's own hero line (src/components/Hero.tsx), Fraunces 300.
-  const hs = 66, hx = 72;
-  const l1 = "I build systems that handle";
-  const l2a = "money, trust", l2b = ",", l2c = " and identity";
-  const l1y = 268, l2y = l1y + hs * 1.08;
-  const wA = width(fraunces300, l2a, hs, -0.025);
-  const wB = width(fraunces300, l2b, hs, -0.025);
-  const etch = [
-    ["/srv/kazi-core", 900, 110], ["agent runtime · owned, not rented", 900, 134],
-    ["-1.2921°S 36.8219°E", 1000, 222], ["nairobi · UTC+3", 1000, 246],
-    ["uptime: since 2021", 880, 352], ["the work was always here.", 880, 376],
-  ];
-  const labels = etch.map(([s, x, y]) => `<path d="${p(dmMono, s, x, y, 17)}" fill="${t.gold}"/>`).join("");
-  const holes = etch.map(([s, x, y]) =>
-    `<rect x="${x - 10}" y="${y - 19}" width="${(width(dmMono, s, 17) + 20).toFixed(1)}" height="28" fill="#000"/>`
-  ).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="bedah.dev — I build systems that handle money, trust and identity">
-  <defs>
-    <clipPath id="frame-${name}"><rect width="${W}" height="${H}" rx="14"/></clipPath>
-    <radialGradient id="spot-${name}" cx="1010" cy="230" r="360" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="reveal-${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
-      <rect width="${W}" height="${H}" fill="url(#spot-${name})"/>
-    </mask>
-    <mask id="cut-${name}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
-      <rect width="${W}" height="${H}" fill="#fff"/>${holes}
-    </mask>
-    <radialGradient id="glow-${name}" cx="1010" cy="230" r="360" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="${t.gold}" stop-opacity="${name === "dark" ? ".10" : ".14"}"/><stop offset="1" stop-color="${t.gold}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <g clip-path="url(#frame-${name})">
-    <rect width="${W}" height="${H}" fill="${t.bg}"/>
-    <rect width="${W}" height="${H}" fill="url(#glow-${name})"/>
-    <g mask="url(#reveal-${name})" opacity="${name === "dark" ? ".55" : ".6"}">
-      <g mask="url(#cut-${name})">${traces(t, 700, W + 10, 40, H - 30)}</g>
-      ${labels}
-    </g>
-    ${wordmark(t, hx - 10, 52, 0.95, `notch-${name}`)}
-    <path d="${p(fraunces300, l1, hx, l1y, hs, { ls: -0.025 })}" fill="${t.bone}"/>
-    <path d="${p(fraunces300, l2a, hx, l2y, hs, { ls: -0.025 })}" fill="${t.bone}"/>
-    <path d="${p(fraunces300, l2b, hx + wA, l2y, hs, { ls: -0.025 })}" fill="${t.gold}"/>
-    <path d="${p(fraunces300, l2c, hx + wA + wB, l2y, hs, { ls: -0.025 })}" fill="${t.bone}"/>
-    <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="${t.border}"/>
-  </g>
-</svg>`;
 }
 
 // Section rule: hairline with the Notch mark in the middle.
@@ -156,9 +78,89 @@ function aiMark() {
 </svg>`;
 }
 
+// The old README's ANSI Shadow banner, drawn as geometry (no font has to
+// carry the box-drawing glyphs). █ cells are solid gold; the ═║╔╗╚╝ shadow
+// strokes are darker bronze, so the letters read as raised.
+const BANNER = [
+  "██████╗ ███████╗██████╗  █████╗ ███╗   ██╗    ███╗   ███╗██╗   ██╗███╗   ██╗ ██████╗  █████╗ ██╗",
+  "██╔══██╗██╔════╝██╔══██╗██╔══██╗████╗  ██║    ████╗ ████║██║   ██║████╗  ██║██╔════╝ ██╔══██╗██║",
+  "██████╔╝█████╗  ██║  ██║███████║██╔██╗ ██║    ██╔████╔██║██║   ██║██╔██╗ ██║██║  ███╗███████║██║",
+  "██╔══██╗██╔══╝  ██║  ██║██╔══██║██║╚██╗██║    ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║██╔══██║██║",
+  "██████╔╝███████╗██████╔╝██║  ██║██║ ╚████║    ██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝██║  ██║██║",
+  "╚═════╝ ╚══════╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝    ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═╝  ╚═╝╚═╝",
+];
+function banner(x0, y0, cw, ch) {
+  const d = cw * 0.2, f = n => n.toFixed(1);
+  let blocks = "", lines = "";
+  BANNER.forEach((row, r) => [...row].forEach((g, c) => {
+    const x = x0 + c * cw, y = y0 + r * ch, cx = x + cw / 2, cy = y + ch / 2, R = x + cw, B = y + ch;
+    const H = (yy, a, b) => `M${f(a)} ${f(yy)}H${f(b)}`, V = (xx, a, b) => `M${f(xx)} ${f(a)}V${f(b)}`;
+    if (g === "█") blocks += `M${f(x)} ${f(y)}h${f(cw + 0.4)}v${f(ch + 0.4)}h${f(-cw - 0.4)}z`;
+    else if (g === "═") lines += H(cy - d, x, R) + H(cy + d, x, R);
+    else if (g === "║") lines += V(cx - d, y, B) + V(cx + d, y, B);
+    else if (g === "╔") lines += H(cy - d, cx - d, R) + V(cx - d, cy - d, B) + H(cy + d, cx + d, R) + V(cx + d, cy + d, B);
+    else if (g === "╗") lines += H(cy - d, x, cx + d) + V(cx + d, cy - d, B) + H(cy + d, x, cx - d) + V(cx - d, cy + d, B);
+    else if (g === "╚") lines += V(cx - d, y, cy + d) + H(cy + d, cx - d, R) + V(cx + d, y, cy - d) + H(cy - d, cx + d, R);
+    else if (g === "╝") lines += V(cx + d, y, cy + d) + H(cy + d, x, cx + d) + V(cx - d, y, cy - d) + H(cy - d, x, cx - d);
+  }));
+  return { blocks, lines, w: BANNER[0].length * cw, h: BANNER.length * ch };
+}
+
+// Retro header: a CRT "boot screen" with the block-letter name. Always dark,
+// like the terminal: a screen is dark in daylight too.
+function retroHeader() {
+  const t = THEMES.dark, W = 1280, H = 476, BAR = 52;
+  const cw = 12.6, ch = 25, bn = banner((W - 96 * cw) / 2, BAR + 54, cw, ch);
+  const tag = "I SPEC IT // AGENTS BUILD IT // GATES PROVE IT";
+  const ts = 21, tw = width(dmMono, tag, ts), tx = (W - tw) / 2, ty = BAR + 54 + bn.h + 62;
+  const hs = 46, hy = ty + 92;
+  const l = ["I build systems that handle money, trust", ",", " and identity"];
+  const lw = l.map(s => width(fraunces300, s, hs, -0.02)), hx = (W - lw[0] - lw[1] - lw[2]) / 2;
+  const right = "SESSION ACTIVE // NAIROBI NODE";
+  const art = `<path d="${bn.blocks}" fill="${t.gold}"/><path d="${bn.lines}" fill="none" stroke="#6E5A36" stroke-width="2.2"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="BEDAN MUNGAI. I spec it, agents build it, gates prove it. I build systems that handle money, trust, and identity.">
+<style>
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.cur{animation:blink 1.1s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.cur{animation:none}}
+</style>
+<defs>
+  <clipPath id="scr"><rect width="${W}" height="${H}" rx="14"/></clipPath>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" fill-opacity=".38"/></pattern>
+  <radialGradient id="phos" cx="${W / 2}" cy="${BAR + 54 + bn.h / 2}" r="620" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="${t.gold}" stop-opacity=".16"/><stop offset="1" stop-color="${t.gold}" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vig" cx="${W / 2}" cy="${H / 2}" r="${W * 0.62}" gradientUnits="userSpaceOnUse">
+    <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+  </radialGradient>
+  <filter id="glow" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g clip-path="url(#scr)">
+  <rect width="${W}" height="${H}" fill="${t.bg}"/>
+  <rect width="${W}" height="${H}" fill="url(#phos)"/>
+  <g filter="url(#glow)" opacity=".55">${art}</g>
+  ${art}
+  <path d="${p(dmMono, tag, tx, ty, ts)}" fill="${t.bone}" fill-opacity=".82"/>
+  <rect class="cur" x="${f1(tx + tw + 8)}" y="${ty - ts + 3}" width="${f1(ts * 0.6)}" height="${ts + 3}" fill="${t.gold}"/>
+  <path d="${p(fraunces300, l[0], hx, hy, hs, { ls: -0.02 })}" fill="${t.bone}"/>
+  <path d="${p(fraunces300, l[1], hx + lw[0], hy, hs, { ls: -0.02 })}" fill="${t.gold}"/>
+  <path d="${p(fraunces300, l[2], hx + lw[0] + lw[1], hy, hs, { ls: -0.02 })}" fill="${t.bone}"/>
+  <rect width="${W}" height="${H}" fill="url(#scan)"/>
+  <rect width="${W}" height="${H}" fill="url(#vig)"/>
+  <rect width="${W}" height="${BAR}" fill="${t.bg2}"/>
+  <path d="M0 ${BAR}H${W}" stroke="${t.border}" stroke-width="2"/>
+  ${wordmark(t, 18, 1, 0.5, "wm-retro")}
+  <path d="${p(dmMono, right, W - 28 - width(dmMono, right, 16), 32, 16)}" fill="${t.muted}"/>
+  <circle cx="${f1(W - 44 - width(dmMono, right, 16))}" cy="26.5" r="5" fill="#4E9A74"/>
+</g>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="${t.border}" stroke-width="2"/>
+</svg>`;
+}
+const f1 = n => n.toFixed(1);
+
 for (const n of ["dark", "light"]) {
-  writeFileSync(join(out, `header-${n}.svg`), header(n));
   writeFileSync(join(out, `rule-${n}.svg`), rule(n));
 }
 writeFileSync(join(out, "ai-mark.svg"), aiMark());
+writeFileSync(join(out, "header-retro.svg"), retroHeader());
 console.log("wrote", out);
