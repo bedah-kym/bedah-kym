@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 44" width="1280" height="44" aria-hidden="true">
+  <defs><mask id="m-light" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="44">
+    <rect width="1280" height="44" fill="#fff"/><rect x="644" y="17.5" width="13" height="9" fill="#000"/>
+  </mask></defs>
+  <path d="M0 22H616M664 22H1280" stroke="#ada591" stroke-width="1.5"/>
+  <g mask="url(#m-light)"><circle cx="640" cy="22" r="12" fill="none" stroke="#8f6f3a" stroke-width="3.5"/></g>
+  <circle cx="640" cy="22" r="2" fill="#8f6f3a"/>
+</svg>
