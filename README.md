@@ -4,9 +4,9 @@ Then stress-test them until they prove they can hold.
 
 I'm Beda, a systems engineer in Nairobi. I don't measure myself in frameworks anymore. I design the system, write the spec and the checks, and AI agents do most of the typing. My job is the part that has to be right: architecture, failure modes, security, and the gates every change passes before it ships.
 
-Some of it is for clients ([bedah.dev](https://bedah.dev)). A lot of it is for the love of the game.
+Some of it is for clients: I build AI agents that take repetitive work off a business's plate. Hire me on [Fiverr](https://www.fiverr.com/bedanmungai) or through [bedah.dev](https://bedah.dev). A lot of it is for the love of the game.
 
-[`bedah.dev`](https://bedah.dev) &nbsp; [`lessons`](https://bedah.dev/lessons) &nbsp; [`email`](mailto:bedankimani860@gmail.com) &nbsp; [`linkedin`](https://www.linkedin.com/in/bedan-k-mungai-191006209)
+[`bedah.dev`](https://bedah.dev) &nbsp; [`fiverr`](https://www.fiverr.com/bedanmungai) &nbsp; [`lessons`](https://bedah.dev/lessons) &nbsp; [`email`](mailto:bedankimani860@gmail.com) &nbsp; [`linkedin`](https://www.linkedin.com/in/bedan-k-mungai-191006209)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg">
